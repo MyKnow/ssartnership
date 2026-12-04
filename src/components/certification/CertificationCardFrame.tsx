@@ -162,8 +162,9 @@ export default function CertificationCardFrame({
           ) : null}
         </div>
 
+        {/* 하단 패널이 길어져 첫 행이 열 너비보다 낮아지면, 정사각형을 유지한 채 행 높이에 맞춰 줄여 패널과 겹치지 않게 합니다. */}
         <div className={cn(
-          "relative row-start-1 col-start-2 aspect-square w-full max-w-full self-start overflow-hidden rounded-[clamp(0px,3cqw,3rem)] border bg-white/10 shadow-[0_3.2cqw_6.7cqw_rgba(15,23,42,0.26)] ring-1 animate-[cert-float_7s_ease-in-out_infinite] motion-reduce:animate-none",
+          "relative row-start-1 col-start-2 aspect-square h-full max-h-[clamp(0px,28cqw,28rem)] w-auto max-w-full justify-self-end self-start overflow-hidden rounded-[clamp(0px,3cqw,3rem)] border bg-white/10 shadow-[0_3.2cqw_6.7cqw_rgba(15,23,42,0.26)] ring-1 animate-[cert-float_7s_ease-in-out_infinite] motion-reduce:animate-none",
           scheme.avatarFrameClassName,
         )}
           data-certification-card-avatar
