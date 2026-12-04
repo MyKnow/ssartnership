@@ -169,23 +169,7 @@ test("withdrawn development advisories are allowed only until their exact deadli
   assert.equal(production.allowedDevelopment.length, 0);
 });
 
-test("the repository policy holds only the reviewed, time-boxed withdrawn picomatch advisory", () => {
-  assert.deepEqual(
-    [...ALLOWED_DEVELOPMENT_ADVISORIES.values()].map(
-      ({ packageName, url, allowWithdrawnUntil, allowPatchableUntil }) => ({
-        packageName,
-        url,
-        allowWithdrawnUntil,
-        allowPatchableUntil,
-      }),
-    ),
-    [
-      {
-        packageName: "picomatch",
-        url: "https://github.com/advisories/GHSA-fc5q-39xc-vjpf",
-        allowWithdrawnUntil: "2026-12-03T00:00:00.000Z",
-        allowPatchableUntil: undefined,
-      },
-    ],
-  );
+test("the repository policy holds no development advisory exception", () => {
+  // The expired picomatch grace was removed after the advisory left the feed.
+  assert.deepEqual([...ALLOWED_DEVELOPMENT_ADVISORIES.values()], []);
 });

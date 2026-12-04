@@ -19,18 +19,10 @@ export function advisoryKey({ packageName, url }) {
  *   allowWithdrawnUntil?: string,
  * }} DevelopmentAdvisoryPolicy
  */
+// The withdrawn picomatch advisory (GHSA-fc5q-39xc-vjpf) left the npm audit
+// feed before its 2026-12-03 grace expired, so no exception is active.
 /** @type {Map<string, DevelopmentAdvisoryPolicy>} */
-export const ALLOWED_DEVELOPMENT_ADVISORIES = new Map(
-  [
-    {
-      packageName: "picomatch",
-      url: "https://github.com/advisories/GHSA-fc5q-39xc-vjpf",
-      reason:
-        "Withdrawn by GitHub on 2026-11-18 with no patched picomatch release; reached only through development tooling (eslint, vite, vitest, storybook). Grace expires 2026-12-03.",
-      allowWithdrawnUntil: "2026-12-03T00:00:00.000Z",
-    },
-  ].map((advisory) => [advisoryKey(advisory), advisory]),
-);
+export const ALLOWED_DEVELOPMENT_ADVISORIES = new Map();
 
 function graceActive(deadline, now) {
   const parsed = deadline ? Date.parse(deadline) : Number.NaN;
